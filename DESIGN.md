@@ -255,13 +255,14 @@ rounded:
   r2_5: 10px        # receipt
   r3: 12px          # small tiles (kanji tile, 44px-and-under thumbnails)
   r3_5: 14px        # medium tiles (44–48px thumbnails)
-  r4: 16px          # secondary cards / inputs / large tiles (was 18 — not on the SEED scale)
-  r5: 20px          # grey card-tinted (was 22 — not on the SEED scale)
-  r6: 24px          # white cards
+  r4: 16px          # every card (white + grey, D0-3 rev. 2026-11-29) / inputs / large tiles (was 18 — not on the SEED scale)
+  r5: 20px          # grade-button only (card-tinted moved to 16, D0-3 rev.)
+  r6: 24px          # bottom-sheet top corners (sheet)
   full: 9999px      # every interactive control + circular icon containers (pill and full merged, as in SEED)
   # Role aliases
-  card: "{rounded.r6}"          # 24 — EVERY white card (D0-3)
-  card-tinted: "{rounded.r5}"   # 20 — grey sub-region card, one step under the white card
+  card: "{rounded.r4}"          # 16 — EVERY card (D0-3 rev. 2026-11-29: 24 → 16, same as card padding 16)
+  card-tinted: "{rounded.r4}"   # 16 — grey sub-region card, same radius as card (was 20)
+  sheet: "{rounded.r6}"         # 24 — bottom-sheet top corners; a surface rising from the screen edge keeps 24
   receipt: "{rounded.r2_5}"     # 10 — THE receipt, and nothing else; this one radius carries the "paper" signal
   pill: "{rounded.full}"        # buttons, chips, badges
 
@@ -398,7 +399,7 @@ components:
   owner-quote-card:
     description: "사장님 한마디 — bottom of the 주먹밥 완성 screen, 20 above the CTA. Cat 48 + per-menu line (`card-title`) + '- 사장님' (`body-base`, {colors.body}). Figma `progress-card` in `638:7977`; code `OwnerQuoteCard`."
     backgroundColor: "{colors.softer}"
-    rounded: "{rounded.card-tinted}"  # 20
+    rounded: "{rounded.card-tinted}"  # 16
     shadow: "0 6px 14px {colors.shadow}"
     padding: "16px 16px 16px 18px"
     gap: 14px
@@ -613,9 +614,9 @@ Depth cues are **fill polarity** (white card on grey page; ink card for a dark p
 | `{rounded.r2_5}` · `{rounded.receipt}` | 10px | **The receipt, and nothing else.** This single radius carries the "paper" signal, so it must not appear anywhere else. *(Figma 2026-08: 4→10.)* |
 | `{rounded.r3}` | 12px | Small tiles (kanji tile, small thumbnails). |
 | `{rounded.r3_5}` | 14px | Medium thumbnails (44–48px). |
-| `{rounded.r4}` | 16px | Secondary cards, inputs, large tiles. *(N-3: 18→16.)* |
-| `{rounded.r5}` · `{rounded.card-tinted}` | 20px | Grey sub-region card (`card-tinted`). *(N-3: 22→20.)* |
-| `{rounded.r6}` · `{rounded.card}` | 24px | Every white card (`card`), including hero / feature cards. |
+| `{rounded.r4}` · `{rounded.card}` · `{rounded.card-tinted}` | 16px | **Every card** — white `card` and grey `card-tinted`, including hero / feature cards; also inputs and large tiles. *(N-3: 18→16. D0-3 rev. 2026-11-29: card 24→16, card-tinted 20→16.)* |
+| `{rounded.r5}` | 20px | `grade-button` only (C3-8). |
+| `{rounded.r6}` · `{rounded.sheet}` | 24px | Bottom-sheet top corners (`sheet`). |
 | `{rounded.full}` · `{rounded.pill}` | 9999px | Every interactive control — buttons, chips, badges — and circular icon containers. |
 
 Every value sits on the SEED radius scale (`r` + value ÷ 4); nothing off-scale is allowed.
@@ -637,7 +638,7 @@ The signature is a **soft, generous radius**: cards at 20–24px, every control 
 
 ### Surfaces
 
-**`card`** — the standard content card. `{colors.canvas}`, `{rounded.card}` (24 — **every white card**, D0-3), `{spacing.x4}` (16) padding — one value for every card, flat (Level 0) or Level 1 soft shadow. The workhorse.
+**`card`** — the standard content card. `{colors.canvas}`, `{rounded.card}` (16 — **every card**, D0-3 rev. 2026-11-29), `{spacing.x4}` (16) padding — one value for every card, flat (Level 0) or Level 1 soft shadow. The workhorse.
 
 **`card-tinted`** — grey-soft sub-region card, no shadow. Use for a callout *inside* a screen — never nested inside another card (see composition rules).
 
@@ -690,7 +691,7 @@ These are the "how pieces combine" guarantees — an AI or dev can self-check ag
 - **Badges/labels stay neutral.** Never color a JLPT badge or section label with orange or lime.
 - **Group by gap, not by box.** Prefer spacing (8–12 within, 24 between, 40 between sections) over adding borders/cards to separate content.
 - **Shadow is a rarity.** Only `card` (Level 1) and `toast` may cast one. Everything else is flat.
-- **Full-pill controls, soft-radius cards.** Controls = `{rounded.pill}`; white cards = `{rounded.card}` (24); grey `card-tinted` = `{rounded.card-tinted}` (20). Don't mix (no rectangular buttons, no pill-shaped cards). **One exception: `grade-button` = `{rounded.r5}` 20, 72 high (C3-8)** — the self-rating pair is an *answer choice* with a two-line label, not an action; a 72-high pill reads as a giant CTA and squeezes the text.
+- **Full-pill controls, soft-radius cards.** Controls = `{rounded.pill}`; every card = `{rounded.card}` / `{rounded.card-tinted}` (16); bottom-sheet top corners = `{rounded.sheet}` (24). Don't mix (no rectangular buttons, no pill-shaped cards). **One exception: `grade-button` = `{rounded.r5}` 20, 72 high (C3-8)** — the self-rating pair is an *answer choice* with a two-line label, not an action; a 72-high pill reads as a giant CTA and squeezes the text.
 
 ## Do's and Don'ts
 
@@ -745,7 +746,7 @@ Decisions from [`design-system/00-DECISIONS-2026-11.md`](./design-system/00-DECI
 
 - **D0-1 Gutter 16** (was 20) — new `layout.gutter`.
 - **D0-2 `softer` → `#F5F5F5`** — page background leaves the cool ramp on purpose to sit with the illustrations; dark unchanged. Screen-specific page colours (code `#F4F2EF`) are retired.
-- **D0-3 White cards = radius 24**; grey `card-tinted` goes one step under (20, see N-3).
+- **D0-3 Every card = radius 16** (revised 2026-11-29; was white 24 / grey 20 / home kana 12). Same value as card padding 16. Bottom sheets keep 24 via the new `sheet` alias.
 - **D0-4 Group gap 24 (`x6`, was `2xl`)** — three gap roles: 12 / 24 / 40 (`layout.gap-*`). Replaces "28 between groups".
 - **D0-5 `grade-button` = 2-button pair**, height 56, gap 8.
 - **New tokens** already used by the app: `primary-soft`, `secondary-soft`, `ink-pressed` (+ dark values); `layout.*` roles.
