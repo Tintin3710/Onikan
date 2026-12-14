@@ -284,7 +284,7 @@ layout:
   gap-group: "{spacing.x6}"       # 24 — between groups
   gap-section: "{spacing.x10}"    # 40 — between major sections
   touch-target: 44px
-  cta-height: 56px                # button-primary and grade-button share it
+  cta-height: 56px                # button-primary / button-outline. NOT grade-button — it is 72 (C3-8), see components.grade-button
   session-top-bar: 52px           # 44 nav (close 48×44 + counter) + 4px progress bar under it
 
 components:
